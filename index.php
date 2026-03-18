@@ -114,9 +114,9 @@ $fields = [
             white-space: nowrap;
         }
         input[type="text"] {
-            background-color: #fff;
-            color: #000;
-            border: 1px solid #555;
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #fff;
             padding: 2px 4px;
             font-family: monospace;
             font-size: 13px;
