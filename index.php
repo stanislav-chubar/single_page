@@ -134,6 +134,15 @@ $fields = [
             font-size: 14px;
             cursor: pointer;
         }
+        textarea {
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 2px 4px;
+            font-family: monospace;
+            font-size: 13px;
+            resize: vertical;
+        }
         button:hover { background-color: #555; }
     </style>
 </head>
@@ -156,7 +165,11 @@ $fields = [
         ?>
         <tr>
             <td class="label"><?= $label ?></td>
-            <td><input type="text" name="<?= $fieldName ?>" maxlength="<?= $maxLen ?>" size="<?= $size ?>"></td>
+            <td><?php if ($fieldName === 'description'): ?>
+                <textarea name="<?= $fieldName ?>" cols="<?= $size ?>" rows="4" maxlength="<?= $maxLen ?>"></textarea>
+            <?php else: ?>
+                <input type="text" name="<?= $fieldName ?>" maxlength="<?= $maxLen ?>" size="<?= $size ?>">
+            <?php endif; ?></td>
         </tr>
         <?php endforeach; ?>
     </table>
