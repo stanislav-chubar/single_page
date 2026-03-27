@@ -27,30 +27,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         $stmt = $pdo->prepare("INSERT INTO movies
-            (name, release_year, size, file_path_ext, file_path_int, poster_file,
-             video_codec, audio_codec, runtime, language, genre,
-             imdb_link, tvdb_link, tmdb_link, mdblist_link, trakt_link, rt_link, description)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            (tvdb_id, file_path_ext, file_path_int, folder_name, file_name, size,
+             video_codec, audio_codec, imdb_url, tvdb_url, tmdb_url, mdblist_url, trakt_url, rt_url)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
         $stmt->execute([
-            $_POST['name'] ?? '',
-            $_POST['release_year'] ?? '',
-            $_POST['size'] ?? '',
+            $_POST['tvdb_id'] ?? 0,
             $_POST['file_path_ext'] ?? '',
             $_POST['file_path_int'] ?? '',
-            $_POST['poster_file'] ?? '',
+            $_POST['folder_name'] ?? '',
+            $_POST['file_name'] ?? '',
+            $_POST['size'] ?? '',
             $_POST['video_codec'] ?? '',
             $_POST['audio_codec'] ?? '',
-            $_POST['runtime'] ?? '',
-            $_POST['language'] ?? '',
-            $_POST['genre'] ?? '',
-            $_POST['imdb_link'] ?? '',
-            $_POST['tvdb_link'] ?? '',
-            $_POST['tmdb_link'] ?? '',
-            $_POST['mdblist_link'] ?? '',
-            $_POST['trakt_link'] ?? '',
-            $_POST['rt_link'] ?? '',
-            $_POST['description'] ?? ''
+            $_POST['imdb_url'] ?? '',
+            $_POST['tvdb_url'] ?? '',
+            $_POST['tmdb_url'] ?? '',
+            $_POST['mdblist_url'] ?? '',
+            $_POST['trakt_url'] ?? '',
+            $_POST['rt_url'] ?? ''
         ]);
 
         $message = 'Record saved successfully.';
@@ -60,24 +55,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $fields = [
-    ['name',          'Name',            250],
-    ['release_year',  'Release',          25],
-    ['size',          'File Size',        15],
-    ['file_path_ext', 'Ext Path',        250],
-    ['file_path_int', 'Int Path',        250],
-    ['poster_file',   'Poster Name',     150],
-    ['video_codec',   'Video',            25],
-    ['audio_codec',   'Audio',            25],
-    ['runtime',       'Runtime',          10],
-    ['language',      'Language',         25],
-    ['genre',         'Genre',            50],
-    ['imdb_link',     'IMDB',            250],
-    ['tvdb_link',     'TVDB',            250],
-    ['tmdb_link',     'TMDB',            250],
-    ['mdblist_link',  'MDBList',         250],
-    ['trakt_link',    'Trakt',           250],
-    ['rt_link',       'RottenTomatoes',  250],
-    ['description',   'Description',     250],
+    ['tvdb_id',       'TVDB ID',       10],
+    ['file_path_ext', 'Ext Path',     150],
+    ['file_path_int', 'Int Path',     150],
+    ['folder_name',   'Folder Name',  150],
+    ['file_name',     'File Name',    150],
+    ['size',          'File Size',     15],
+    ['video_codec',   'Video Codec',   25],
+    ['audio_codec',   'Audio Codec',   25],
+    ['imdb_url',      'IMDB URL',     250],
+    ['tvdb_url',      'TVDB URL',     250],
+    ['tmdb_url',      'TMDB URL',     250],
+    ['mdblist_url',   'MDBList URL',  250],
+    ['trakt_url',     'Trakt URL',    250],
+    ['rt_url',        'RT URL',       250],
 ];
 ?>
 <!DOCTYPE html>
@@ -134,15 +125,6 @@ $fields = [
             font-size: 14px;
             cursor: pointer;
         }
-        textarea {
-            background-color: #000;
-            color: #fff;
-            border: 1px solid #fff;
-            padding: 2px 4px;
-            font-family: monospace;
-            font-size: 13px;
-            resize: vertical;
-        }
         button:hover { background-color: #555; }
     </style>
 </head>
@@ -157,7 +139,7 @@ $fields = [
         <?php foreach ($fields as [$fieldName, $label, $maxLen]):
             $size = match(true) {
                 $maxLen >= 250 => 50,
-                $maxLen >= 50  => 30,
+                $maxLen >= 150 => 35,
                 $maxLen >= 25  => 18,
                 $maxLen >= 15  => 12,
                 default        => 10,
@@ -165,17 +147,13 @@ $fields = [
         ?>
         <tr>
             <td class="label"><?= $label ?></td>
-            <td><?php if ($fieldName === 'description'): ?>
-                <textarea name="<?= $fieldName ?>" cols="<?= $size ?>" rows="4" maxlength="<?= $maxLen ?>"></textarea>
-            <?php else: ?>
-                <input type="text" name="<?= $fieldName ?>" maxlength="<?= $maxLen ?>" size="<?= $size ?>">
-            <?php endif; ?></td>
+            <td><input type="text" name="<?= $fieldName ?>" maxlength="<?= $maxLen ?>" size="<?= $size ?>"></td>
         </tr>
         <?php endforeach; ?>
     </table>
 
     <div class="btn-row">
-        <button type="submit">Save</button>
+        <button type="submit">Submit</button>
     </div>
 </form>
 
